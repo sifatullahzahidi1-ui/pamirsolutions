@@ -1,2 +1,144 @@
 
+media:
+  input: uploads
+  output: /uploads
+  categories: [image]
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: site
+    label: Website Content
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: brand
+        label: Company Identity
+        type: object
+        fields:
+          - name: name
+            label: Company Name
+            type: string
+          - name: tagline
+            label: Slogan
+            type: string
+          - name: logo
+            label: Logo File Path
+            type: string
+
+      - name: heroSlides
+        label: Homepage Images
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Image Label
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: image
+            label: Upload Image
+            type: image
+
+      - name: about
+        label: About Company
+        type: object
+        fields:
+          - name: eyebrow
+            label: Small Heading
+            type: string
+          - name: title
+            label: Main Heading
+            type: string
+          - name: paragraph1
+            label: First Paragraph
+            type: text
+          - name: paragraph2
+            label: Second Paragraph
+            type: text
+
+      - name: servicesSection
+        label: Services Introduction
+        type: object
+        fields:
+          - name: eyebrow
+            label: Small Heading
+            type: string
+          - name: title
+            label: Main Heading
+            type: string
+          - name: description
+            label: Description
+            type: text
+
+      - name: services
+        label: Cleaning Services
+        type: object
+        list: true
+        fields:
+          - name: icon
+            label: Icon
+            type: string
+          - name: title
+            label: Service Name
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: image
+            label: Service Image
+            type: image
+
+      - name: features
+        label: Company Advantages
+        type: object
+        list: true
+        fields:
+          - name: icon
+            label: Icon
+            type: string
+          - name: title
+            label: Feature Title
+            type: string
+          - name: description
+            label: Description
+            type: text
+
+      - name: contact
+        label: Contact Information
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: company
+            type: string
+          - name: location
+            type: string
+          - name: phone
+            type: string
+          - name: email
+            type: string
+
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - name: description
+            type: text
+          - name: copyright
+            type: string
+
+settings:
+  content:
+    merge: true
+
 
