@@ -1,43 +1,912 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
 
-on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+<title>Pamir Solutions UG | Reinigung in Bonn</title>
+<meta name="description" content="Pamir Solutions UG – Professionelle Büroreinigung, Gebäudereinigung und Fensterreinigung in Bonn und Umgebung.">
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+<style>
+:root {
+  --green: #123d2e;
+  --green2: #1d5941;
+  --gold: #d3b477;
+  --cream: #f7f6ef;
+  --white: #ffffff;
+  --text: #26352d;
+}
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Upload entire repository
-          path: '.'
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* HEADER */
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 14px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 3px 15px rgba(0,0,0,.15);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: white;
+}
+
+.logo img {
+  width: 90px;
+  height: 72px;
+  object-fit: contain;
+  background: white;
+  border-radius: 8px;
+  padding: 5px;
+}
+
+.logo-text strong {
+  display: block;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.logo-text span {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+nav a {
+  color: white;
+  font-size: 14px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.nav-contact {
+  background: var(--gold);
+  color: var(--green) !important;
+  padding: 10px 18px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/* HERO SLIDER */
+
+.hero {
+  position: relative;
+  min-height: 650px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 80px 8%;
+  color: white;
+  background: var(--green);
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.4s ease-in-out;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+.hero-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(8,38,27,.88),
+    rgba(8,38,27,.48),
+    rgba(8,38,27,.22)
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+
+.hero-label {
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 65px);
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.hero p {
+  max-width: 650px;
+  font-size: 18px;
+  color: #f1f1f1;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--green);
+  padding: 14px 26px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: .3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  display: inline-block;
+  color: white;
+  border: 1px solid white;
+  padding: 13px 25px;
+  border-radius: 30px;
+  margin-left: 12px;
+}
+
+.btn-outline:hover {
+  background: white;
+  color: var(--green);
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 5;
+}
+
+.slider-dots button {
+  width: 13px;
+  height: 13px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider-dots button.active {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+/* GENERAL SECTIONS */
+
+section:not(.hero) {
+  padding: 75px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 45px;
+}
+
+.section-heading span {
+  color: #a17d39;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  color: var(--green);
+  font-size: 35px;
+  margin: 10px 0;
+}
+
+.section-heading p {
+  color: #68746d;
+}
+
+/* ABOUT */
+
+.about {
+  background: white;
+}
+
+.about-content {
+  max-width: 950px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-content h2 {
+  color: var(--green);
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  margin-bottom: 15px;
+  color: #59665e;
+  font-size: 17px;
+}
+
+/* SERVICES */
+
+.services {
+  background: var(--cream);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background: white;
+  padding: 30px 24px;
+  border-radius: 10px;
+  border-bottom: 4px solid var(--gold);
+  box-shadow: 0 5px 20px rgba(0,0,0,.05);
+  transition: .3s;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.1);
+}
+
+.service-icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.service-card h3 {
+  color: var(--green);
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+.service-card p {
+  color: #69756e;
+  font-size: 14px;
+}
+
+/* WHY US */
+
+.why-us {
+  background: var(--green);
+  color: white;
+}
+
+.why-us .section-heading h2 {
+  color: white;
+}
+
+.why-us .section-heading p {
+  color: #d7e2db;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+}
+
+.feature {
+  padding: 20px;
+}
+
+.feature-icon {
+  font-size: 38px;
+  color: var(--gold);
+}
+
+.feature h3 {
+  color: var(--gold);
+  margin: 12px 0;
+}
+
+.feature p {
+  color: #e0e8e3;
+}
+
+/* CONTACT */
+
+.contact {
+  background: white;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.contact-info h3 {
+  color: var(--green);
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+
+.contact-info p {
+  margin: 13px 0;
+  color: #59665e;
+}
+
+.contact-info a {
+  color: var(--green2);
+  font-weight: bold;
+}
+
+.contact-form {
+  background: var(--cream);
+  padding: 28px;
+  border-radius: 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 14px;
+  border: 1px solid #d6ddd7;
+  border-radius: 5px;
+  font: inherit;
+  background: white;
+}
+
+.contact-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* FOOTER */
+
+footer {
+  background: #0c2d22;
+  color: white;
+  padding: 45px 8% 20px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 35px;
+  max-width: 1200px;
+  margin: auto;
+  padding-bottom: 30px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+.footer-logo img {
+  width: 90px;
+  height: 72px;
+  object-fit: contain;
+  background: white;
+  border-radius: 8px;
+  padding: 5px;
+}
+
+.footer-logo strong {
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+footer h3 {
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+footer p,
+footer a {
+  color: #d9e3dc;
+  font-size: 14px;
+}
+
+footer a:hover {
+  color: var(--gold);
+}
+
+.footer-links a {
+  display: block;
+  margin: 8px 0;
+}
+
+.copyright {
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,.15);
+  padding-top: 20px;
+  color: #b9c9bf;
+  font-size: 13px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 850px) {
+  header {
+    flex-direction: column;
+  }
+
+  nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .services-grid,
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 560px;
+    padding: 60px 7%;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  section:not(.hero) {
+    padding: 55px 6%;
+  }
+
+  .services-grid,
+  .features,
+  .contact-grid,
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
+  .btn-outline {
+    margin: 12px 0 0;
+  }
+
+  .logo img {
+    width: 75px;
+    height: 62px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+  <a href="#start" class="logo">
+    <img src="pamirsolutions-logo.png" alt="Pamir Solutions Logo">
+
+    <div class="logo-text">
+      <strong>PAMIR SOLUTIONS</strong>
+      <span>PROFESSIONELLE REINIGUNG</span>
+    </div>
+  </a>
+
+  <nav>
+    <a href="#start">Startseite</a>
+    <a href="#ueber-uns">Über uns</a>
+    <a href="#leistungen">Leistungen</a>
+    <a href="#warum-wir">Warum wir?</a>
+    <a href="#kontakt" class="nav-contact">Kontakt</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- THREE IMAGE SLIDER -->
+
+<section class="hero" id="start">
+
+  <div class="hero-slide active"
+       style="background-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85')">
+  </div>
+
+  <div class="hero-slide"
+       style="background-image:url('https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=2000&q=85')">
+  </div>
+
+  <div class="hero-slide"
+       style="background-image:url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=2000&q=85')">
+  </div>
+
+  <div class="hero-content">
+
+    <span class="hero-label" id="slide-label">
+      PAMIR SOLUTIONS UG · BONN
+    </span>
+
+    <h1 id="slide-title">
+      Professionelle Büroreinigung
+    </h1>
+
+    <p id="slide-description">
+      Saubere Arbeitsplätze und gepflegte Büros.
+      Wir sorgen für ein angenehmes Arbeitsumfeld.
+    </p>
+
+    <a href="#kontakt" class="btn">
+      Kostenloses Angebot anfragen
+    </a>
+
+    <a href="tel:+4915783252222" class="btn-outline">
+      Jetzt anrufen
+    </a>
+
+  </div>
+
+  <div class="slider-dots">
+    <button class="active" aria-label="Bild 1"></button>
+    <button aria-label="Bild 2"></button>
+    <button aria-label="Bild 3"></button>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="ueber-uns">
+
+  <div class="about-content">
+
+    <div class="section-heading">
+      <span>Willkommen bei Pamir Solutions</span>
+      <h2>Über unser Unternehmen</h2>
+    </div>
+
+    <p>
+      PAMIR SOLUTIONS UG steht für professionelle Reinigung,
+      Qualität und Zuverlässigkeit. Wir bieten individuelle
+      Reinigungslösungen für Unternehmen, Büros, Praxen,
+      Hotels und private Haushalte.
+    </p>
+
+    <p>
+      Unser Ziel ist es, saubere, gepflegte und angenehme
+      Räume zu schaffen. Wir legen großen Wert auf sorgfältige
+      Arbeit, freundlichen Service und zufriedene Kunden.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="leistungen">
+
+  <div class="section-heading">
+    <span>Unsere Dienstleistungen</span>
+    <h2>Unsere Reinigungsleistungen</h2>
+    <p>
+      Professionelle Reinigungslösungen für Ihre individuellen
+      Anforderungen.
+    </p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3>Büroreinigung</h3>
+      <p>Saubere und gepflegte Arbeitsplätze für ein angenehmes Arbeitsumfeld.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🏬</div>
+      <h3>Gebäudereinigung</h3>
+      <p>Gründliche Reinigung und Pflege Ihrer Gebäude und Immobilien.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🧹</div>
+      <h3>Treppenhausreinigung</h3>
+      <p>Gepflegte Treppenhäuser und Eingangsbereiche für Bewohner und Besucher.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🪟</div>
+      <h3>Fensterreinigung</h3>
+      <p>Streifenfreie Fenster und saubere Glasflächen.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🏥</div>
+      <h3>Praxisreinigung</h3>
+      <p>Sorgfältige Reinigung für Praxen und medizinische Einrichtungen.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <h3>Grundreinigung</h3>
+      <p>Intensive Reinigung für besondere Anforderungen und gründliche Sauberkeit.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🏗️</div>
+      <h3>Baureinigung</h3>
+      <p>Reinigung nach Bau- und Renovierungsarbeiten.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🏨</div>
+      <h3>Hotelreinigung</h3>
+      <p>Professionelle Reinigung für Hotels und Gästeunterkünfte.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>Private Haushalte</h3>
+      <p>Zuverlässige Reinigung für ein sauberes und angenehmes Zuhause.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- WHY US -->
+
+<section class="why-us" id="warum-wir">
+
+  <div class="section-heading">
+    <span>Ihre Vorteile</span>
+    <h2>Warum Pamir Solutions?</h2>
+    <p>Wir verbinden Qualität mit zuverlässigem Service.</p>
+  </div>
+
+  <div class="features">
+
+    <div class="feature">
+      <div class="feature-icon">✓</div>
+      <h3>Zuverlässigkeit</h3>
+      <p>Wir arbeiten sorgfältig und halten vereinbarte Termine ein.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">✦</div>
+      <h3>Qualität</h3>
+      <p>Wir legen Wert auf gründliche Arbeit und gute Ergebnisse.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">♡</div>
+      <h3>Kundenzufriedenheit</h3>
+      <p>Ihre Wünsche und Anforderungen stehen bei uns im Mittelpunkt.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="kontakt">
+
+  <div class="section-heading">
+    <span>Wir sind für Sie da</span>
+    <h2>Kontaktieren Sie uns</h2>
+    <p>Wir freuen uns auf Ihre Anfrage.</p>
+  </div>
+
+  <div class="contact-grid">
+
+    <div class="contact-info">
+      <h3>Pamir Solutions UG</h3>
+
+      <p>📍 Standort: Bonn, Deutschland</p>
+
+      <p>
+        ☎ Telefon:
+        <a href="tel:+4915783252222">+49 1578 3252222</a>
+      </p>
+
+      <p>
+        ✉ E-Mail:
+        <a href="mailto:pamirsolutions@hotmail.com">
+          pamirsolutions@hotmail.com
+        </a>
+      </p>
+
+      <p>
+        Wir beraten Sie gerne zu unseren Reinigungsleistungen
+        und erstellen ein individuelles Angebot.
+      </p>
+    </div>
+
+    <form class="contact-form"
+          action="mailto:pamirsolutions@hotmail.com"
+          method="post"
+          enctype="text/plain">
+
+      <input type="text" name="Name"
+             placeholder="Ihr Name" required>
+
+      <input type="email" name="E-Mail"
+             placeholder="Ihre E-Mail-Adresse" required>
+
+      <input type="text" name="Betreff"
+             placeholder="Betreff">
+
+      <textarea name="Nachricht"
+                placeholder="Ihre Nachricht..."
+                required></textarea>
+
+      <button type="submit" class="btn">
+        Nachricht senden
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="footer-content">
+
+    <div>
+      <div class="footer-logo">
+        <img src="pamirsolutions-logo.png" alt="Pamir Solutions Logo">
+        <strong>PAMIR SOLUTIONS UG</strong>
+      </div>
+
+      <p>
+        Ihr zuverlässiger Partner für professionelle
+        Reinigungsdienstleistungen in Bonn und Umgebung.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Navigation</h3>
+      <a href="#start">Startseite</a>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="#leistungen">Unsere Leistungen</a>
+      <a href="#warum-wir">Warum wir?</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+
+    <div>
+      <h3>Kontakt</h3>
+      <p>Bonn, Deutschland</p>
+      <p>
+        <a href="tel:+4915783252222">+49 1578 3252222</a>
+      </p>
+      <p>
+        <a href="mailto:pamirsolutions@hotmail.com">
+          pamirsolutions@hotmail.com
+        </a>
+      </p>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © 2026 Pamir Solutions UG. Alle Rechte vorbehalten.
+  </div>
+
+</footer>
+
+<!-- AUTOMATIC IMAGE SLIDER -->
+
+<script>
+const slides = document.querySelectorAll(".hero-slide");
+const dots = document.querySelectorAll(".slider-dots button");
+
+const titles = [
+  "Professionelle Büroreinigung",
+  "Glänzende Fenster und Glasflächen",
+  "Zuverlässige Gebäudereinigung"
+];
+
+const descriptions = [
+  "Saubere Arbeitsplätze und gepflegte Büros. Wir sorgen für ein angenehmes Arbeitsumfeld.",
+  "Klare Sicht und streifenfreie Fenster für Ihr Unternehmen und Ihr Zuhause.",
+  "Gründliche Reinigung und Pflege Ihrer Gebäude in Bonn und Umgebung."
+];
+
+let currentSlide = 0;
+
+function showSlide(index) {
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("active", i === index);
+    dots[i].classList.toggle("active", i === index);
+  });
+
+  document.getElementById("slide-title").textContent = titles[index];
+
+  document.getElementById("slide-description").textContent =
+    descriptions[index];
+
+  currentSlide = index;
+}
+
+dots.forEach((dot, index) => {
+  dot.addEventListener("click", () => showSlide(index));
+});
+
+setInterval(() => {
+  showSlide((currentSlide + 1) % slides.length);
+}, 5000);
+</script>
+
+</body>
+</html>
