@@ -1,0 +1,120 @@
+
+{
+  "brand": {
+    "name": "PAMIR SOLUTIONS",
+    "tagline": "PROFESSIONELLE REINIGUNG",
+    "logo": "/uploads/pamirsolutions-logo.png"
+  },
+  "heroSlides": [
+    {
+      "label": "PAMIR SOLUTIONS UG · BONN",
+      "title": "Professionelle Büroreinigung",
+      "description": "Saubere Arbeitsplätze und gepflegte Büros. Wir sorgen für ein angenehmes Arbeitsumfeld.",
+      "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85"
+    },
+    {
+      "label": "PAMIR SOLUTIONS UG · BONN",
+      "title": "Glänzende Fenster und Glasflächen",
+      "description": "Klare Sicht und streifenfreie Fenster für Ihr Unternehmen und Ihr Zuhause.",
+      "image": "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=2000&q=85"
+    },
+    {
+      "label": "PAMIR SOLUTIONS UG · BONN",
+      "title": "Zuverlässige Gebäudereinigung",
+      "description": "Gründliche Reinigung und Pflege Ihrer Gebäude in Bonn und Umgebung.",
+      "image": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=2000&q=85"
+    }
+  ],
+  "about": {
+    "eyebrow": "Willkommen bei Pamir Solutions",
+    "title": "Über unser Unternehmen",
+    "paragraph1": "PAMIR SOLUTIONS UG steht für professionelle Reinigung, Qualität und Zuverlässigkeit. Wir bieten individuelle Reinigungslösungen für Unternehmen, Büros, Praxen, Hotels und private Haushalte.",
+    "paragraph2": "Unser Ziel ist es, saubere, gepflegte und angenehme Räume zu schaffen. Wir legen großen Wert auf sorgfältige Arbeit, freundlichen Service und zufriedene Kunden."
+  },
+  "servicesSection": {
+    "eyebrow": "Unsere Dienstleistungen",
+    "title": "Unsere Reinigungsleistungen",
+    "description": "Professionelle Reinigungslösungen für Ihre individuellen Anforderungen."
+  },
+  "services": [
+    {
+      "icon": "🏢",
+      "title": "Büroreinigung",
+      "description": "Saubere und gepflegte Arbeitsplätze für ein angenehmes Arbeitsumfeld."
+    },
+    {
+      "icon": "🏬",
+      "title": "Gebäudereinigung",
+      "description": "Gründliche Reinigung und Pflege Ihrer Gebäude und Immobilien."
+    },
+    {
+      "icon": "🧹",
+      "title": "Treppenhausreinigung",
+      "description": "Gepflegte Treppenhäuser und Eingangsbereiche für Bewohner und Besucher."
+    },
+    {
+      "icon": "🪟",
+      "title": "Fensterreinigung",
+      "description": "Streifenfreie Fenster und saubere Glasflächen."
+    },
+    {
+      "icon": "🏥",
+      "title": "Praxisreinigung",
+      "description": "Sorgfältige Reinigung für Praxen und medizinische Einrichtungen."
+    },
+    {
+      "icon": "✨",
+      "title": "Grundreinigung",
+      "description": "Intensive Reinigung für besondere Anforderungen und gründliche Sauberkeit."
+    },
+    {
+      "icon": "🏗️",
+      "title": "Baureinigung",
+      "description": "Reinigung nach Bau- und Renovierungsarbeiten."
+    },
+    {
+      "icon": "🏨",
+      "title": "Hotelreinigung",
+      "description": "Professionelle Reinigung für Hotels und Gästeunterkünfte."
+    },
+    {
+      "icon": "🏠",
+      "title": "Private Haushalte",
+      "description": "Zuverlässige Reinigung für ein sauberes und angenehmes Zuhause."
+    }
+  ],
+  "featuresSection": {
+    "eyebrow": "Ihre Vorteile",
+    "title": "Warum Pamir Solutions?",
+    "description": "Wir verbinden Qualität mit zuverlässigem Service."
+  },
+  "features": [
+    {
+      "icon": "✓",
+      "title": "Zuverlässigkeit",
+      "description": "Wir arbeiten sorgfältig und halten vereinbarte Termine ein."
+    },
+    {
+      "icon": "✦",
+      "title": "Qualität",
+      "description": "Wir legen Wert auf gründliche Arbeit und gute Ergebnisse."
+    },
+    {
+      "icon": "♡",
+      "title": "Kundenzufriedenheit",
+      "description": "Ihre Wünsche und Anforderungen stehen bei uns im Mittelpunkt."
+    }
+  ],
+  "contact": {
+    "eyebrow": "Wir sind für Sie da",
+    "title": "Kontaktieren Sie uns",
+    "description": "Wir freuen uns auf Ihre Anfrage.",
+    "company": "Pamir Solutions UG",
+    "location": "Bonn, Deutschland",
+    "phone": "+49 1578 3252222",
+    "email": "pamirsolutions@hotmail.com",
+    "message": "Wir beraten Sie gerne zu unseren Reinigungsleistungen und erstellen ein individuelles Angebot."
+  },
+  "footerText": "Ihr zuverlässiger Partner für professionelle Reinigungsdienstleistungen in Bonn und Umgebung."
+}
+
