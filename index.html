@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -209,6 +208,23 @@ nav a:hover {
   left: 50%;
   transform: translateX(-50%);
   display: flex;
+  gap: 10px;
+  z-index: 5;
+}
+
+.slider-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid white;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider-dot.active {
+  background: var(--gold);
+  border-color: var(--gold);
+}  display: flex;
   gap: 12px;
   z-index: 5;
 }
@@ -282,73 +298,38 @@ section:not(.hero) {
 }
 
 /* SERVICES */
-
-.services {
-  background: var(--cream);
-}
-
+.services { background: var(--cream); }
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
-
 .service-card {
-  background: white;
-  padding: 30px 24px;
-  border-radius: 10px;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--white);
+  border-radius: 12px;
   border-bottom: 4px solid var(--gold);
   box-shadow: 0 5px 20px rgba(0,0,0,.05);
-  transition: .3s;
+  transition: transform .3s, box-shadow .3s;
 }
-
 .service-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 10px 25px rgba(0,0,0,.1);
 }
-
-.service-icon {
-  font-size: 38px;
-  margin-bottom: 12px;
-}
-
-.service-card h3 {
-  color: var(--green);
-  margin-bottom: 10px;
-  font-size: 19px;
-}
-
-.service-card p {
-  color: #69756e;
-  font-size: 14px;
-}
-/* SERVICE IMAGES */
-.service-card {
-  padding: 0 0 25px;
-  overflow: hidden;
-}
-
 .service-card img {
+  display: block;
   width: 100%;
   height: 220px;
   object-fit: cover;
-  display: block;
-  margin-bottom: 20px;
+  background: #e9eee9;
 }
+.service-card-content { padding: 22px 24px 25px; }
+.service-icon { font-size: 32px; margin-bottom: 10px; }
+.service-card h3 { color: var(--green); margin-bottom: 10px; font-size: 19px; }
+.service-card p { color: #69756e; font-size: 14px; line-height: 1.7; }
+.service-card.no-image .service-card-content { padding-top: 28px; }
 
-.service-card h3,
-.service-card p {
-  margin-left: 24px;
-  margin-right: 24px;
-}
-
-.service-card h3 {
-  margin-bottom: 12px;
-}
-
-.service-card p {
-  line-height: 1.7;
-}
 /* WHY US */
 
 .why-us {
@@ -416,6 +397,12 @@ section:not(.hero) {
   color: #59665e;
 }
 
+#contact-description {
+  white-space: pre-line;
+  line-height: 1.75;
+  margin: 18px 0;
+}
+
 .contact-info a {
   color: var(--green2);
   font-weight: bold;
@@ -446,8 +433,7 @@ section:not(.hero) {
 /* FOOTER */
 
 footer {
-  background: #0c2d22;
-  color: white;
+  background: #0c2d22;  color: white;
   padding: 45px 8% 20px;
 }
 
@@ -553,6 +539,10 @@ footer a:hover {
     grid-template-columns: 1fr;
   }
 
+  .service-card img {
+    height: 210px;
+  }
+
   .section-heading h2 {
     font-size: 28px;
   }
@@ -650,18 +640,16 @@ footer a:hover {
   <div class="about-content">
 
     <div class="section-heading">
-      <span>Willkommen bei Pamir Solutions</span>
-      <h2>Über unser Unternehmen</h2>
-    </div>
-
-    <p>
+      <span id="about-eyebrow">Willkommen bei Pamir Solutions</span>
+      <h2 id="about-title">Über unser Unternehmen</h2>
+    </div>    <p id="about-paragraph1">
       PAMIR SOLUTIONS UG steht für professionelle Reinigung,
       Qualität und Zuverlässigkeit. Wir bieten individuelle
       Reinigungslösungen für Unternehmen, Büros, Praxen,
       Hotels und private Haushalte.
     </p>
 
-    <p>
+    <p id="about-paragraph2">
       Unser Ziel ist es, saubere, gepflegte und angenehme
       Räume zu schaffen. Wir legen großen Wert auf sorgfältige
       Arbeit, freundlichen Service und zufriedene Kunden.
@@ -676,70 +664,16 @@ footer a:hover {
 <section class="services" id="leistungen">
 
   <div class="section-heading">
-    <span>Unsere Dienstleistungen</span>
-    <h2>Unsere Reinigungsleistungen</h2>
-    <p>
+    <span id="services-eyebrow">Unsere Dienstleistungen</span>
+    <h2 id="services-title">Unsere Reinigungsleistungen</h2>
+    <p id="services-description">
       Professionelle Reinigungslösungen für Ihre individuellen
       Anforderungen.
     </p>
   </div>
 
-  <div class="services-grid">
-
-    <div class="service-card">
-      <div class="service-icon">🏢</div>
-      <h3>Büroreinigung</h3>
-      <p>Saubere und gepflegte Arbeitsplätze für ein angenehmes Arbeitsumfeld.</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon">🏬</div>
-      <h3>Gebäudereinigung</h3>
-      <p>Gründliche Reinigung und Pflege Ihrer Gebäude und Immobilien.</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon">🧹</div>
-      <h3>Treppenhausreinigung</h3>
-      <p>Gepflegte Treppenhäuser und Eingangsbereiche für Bewohner und Besucher.</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon">🪟</div>
-      <h3>Fensterreinigung</h3>
-      <p>Streifenfreie Fenster und saubere Glasflächen.</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon">🏥</div>
-      <h3>Praxisreinigung</h3>
-      <p>Sorgfältige Reinigung für Praxen und medizinische Einrichtungen.</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon">✨</div>
-      <h3>Grundreinigung</h3>
-      <p>Intensive Reinigung für besondere Anforderungen und gründliche Sauberkeit.</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon">🏗️</div>
-      <h3>Baureinigung</h3>
-      <p>Reinigung nach Bau- und Renovierungsarbeiten.</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon">🏨</div>
-      <h3>Hotelreinigung</h3>
-      <p>Professionelle Reinigung für Hotels und Gästeunterkünfte.</p>
-    </div>
-
-    <div class="service-card">
-      <div class="service-icon">🏠</div>
-      <h3>Private Haushalte</h3>
-      <p>Zuverlässige Reinigung für ein sauberes und angenehmes Zuhause.</p>
-    </div>
-
+  <div class="services-grid" id="services-grid" aria-live="polite">
+    <p>Unsere Dienstleistungen werden geladen...</p>
   </div>
 
 </section>
@@ -749,31 +683,13 @@ footer a:hover {
 <section class="why-us" id="warum-wir">
 
   <div class="section-heading">
-    <span>Ihre Vorteile</span>
-    <h2>Warum Pamir Solutions?</h2>
-    <p>Wir verbinden Qualität mit zuverlässigem Service.</p>
+    <span id="features-eyebrow">Ihre Vorteile</span>
+    <h2 id="features-title">Warum Pamir Solutions?</h2>
+    <p id="features-description">Wir verbinden Qualität mit zuverlässigem Service.</p>
   </div>
 
-  <div class="features">
-
-    <div class="feature">
-      <div class="feature-icon">✓</div>
-      <h3>Zuverlässigkeit</h3>
-      <p>Wir arbeiten sorgfältig und halten vereinbarte Termine ein.</p>
-    </div>
-
-    <div class="feature">
-      <div class="feature-icon">✦</div>
-      <h3>Qualität</h3>
-      <p>Wir legen Wert auf gründliche Arbeit und gute Ergebnisse.</p>
-    </div>
-
-    <div class="feature">
-      <div class="feature-icon">♡</div>
-      <h3>Kundenzufriedenheit</h3>
-      <p>Ihre Wünsche und Anforderungen stehen bei uns im Mittelpunkt.</p>
-    </div>
-
+  <div class="features" id="features-grid" aria-live="polite">
+    <p>Unsere Vorteile werden geladen...</p>
   </div>
 
 </section>
@@ -783,31 +699,31 @@ footer a:hover {
 <section class="contact" id="kontakt">
 
   <div class="section-heading">
-    <span>Wir sind für Sie da</span>
-    <h2>Kontaktieren Sie uns</h2>
-    <p>Wir freuen uns auf Ihre Anfrage.</p>
+    <span id="contact-eyebrow">Wir sind für Sie da</span>
+    <h2 id="contact-title">Kontaktieren Sie uns</h2>
   </div>
 
   <div class="contact-grid">
 
     <div class="contact-info">
-      <h3>Pamir Solutions UG</h3>
+      <h3 id="contact-company">Pamir Solutions UG</h3>
+      <p id="contact-description">Wir freuen uns auf Ihre Anfrage.</p>
 
-      <p>📍 Standort: Bonn, Deutschland</p>
+      <p id="contact-location">📍 Standort: Bonn, Deutschland</p>
 
       <p>
         ☎ Telefon:
-        <a href="tel:+4915783252222">+49 1578 3252222</a>
+        <a id="contact-phone" href="tel:+4915783252222">+49 1578 3252222</a>
       </p>
 
       <p>
         ✉ E-Mail:
-        <a href="mailto:pamirsolutions@hotmail.com">
+        <a id="contact-email" href="mailto:pamirsolutions@hotmail.com">
           pamirsolutions@hotmail.com
         </a>
       </p>
 
-      <p>
+      <p id="contact-note">
         Wir beraten Sie gerne zu unseren Reinigungsleistungen
         und erstellen ein individuelles Angebot.
       </p>
@@ -852,10 +768,10 @@ footer a:hover {
     <div>
       <div class="footer-logo">
         <img src="pamirsolutions-logo.png" alt="Pamir Solutions Logo">
-        <strong>PAMIR SOLUTIONS UG</strong>
+        <strong id="footer-brand">PAMIR SOLUTIONS UG</strong>
       </div>
 
-      <p>
+      <p id="footer-description">
         Ihr zuverlässiger Partner für professionelle
         Reinigungsdienstleistungen in Bonn und Umgebung.
       </p>
@@ -872,12 +788,12 @@ footer a:hover {
 
     <div>
       <h3>Kontakt</h3>
-      <p>Bonn, Deutschland</p>
+      <p id="footer-location">Bonn, Deutschland</p>
       <p>
-        <a href="tel:+4915783252222">+49 1578 3252222</a>
+        <a id="footer-phone" href="tel:+4915783252222">+49 1578 3252222</a>
       </p>
       <p>
-        <a href="mailto:pamirsolutions@hotmail.com">
+        <a id="footer-email" href="mailto:pamirsolutions@hotmail.com">
           pamirsolutions@hotmail.com
         </a>
       </p>
@@ -886,7 +802,7 @@ footer a:hover {
   </div>
 
   <div class="copyright">
-    © 2026 Pamir Solutions UG. Alle Rechte vorbehalten.
+    <span id="footer-copyright">© 2026 Pamir Solutions UG. Alle Rechte vorbehalten.</span>
   </div>
 
 </footer>
@@ -895,154 +811,243 @@ footer a:hover {
 
 <script>
 (() => {
+  "use strict";
 
-  const slides = Array.from(
-    document.querySelectorAll(".hero-slide")
-  );
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-  const dots = Array.from(
-    document.querySelectorAll(".slider-dots button")
-  );
+  const setText = (selector, value) => {
+    const element = $(selector);
+    if (element && typeof value === "string" && value.trim()) {
+      element.textContent = value;
+    }
+  };
 
-  const label = document.getElementById("slide-label");
-  const title = document.getElementById("slide-title");
-  const description = document.getElementById("slide-description");
+  const setHrefAndText = (selector, value, prefix) => {
+    const element = $(selector);
+    if (!element || typeof value !== "string" || !value.trim()) return;
+    const clean = value.trim();
+    element.textContent = clean;
+    element.href = prefix + clean.replace(/\s+/g, "");
+  };
+
+  const resolveAsset = (path) => {
+    if (typeof path !== "string" || !path.trim()) return "";
+    try {
+      return new URL(path.trim(), document.baseURI).href;
+    } catch (error) {
+      console.warn("Ungültiger Bildpfad:", path, error);
+      return "";
+    }
+  };
 
   const defaultSlides = [
     {
+      label: "PAMIR SOLUTIONS UG · BONN",
       title: "Professionelle Büroreinigung",
       description: "Saubere Arbeitsplätze und gepflegte Büros. Wir sorgen für ein angenehmes Arbeitsumfeld."
     },
     {
+      label: "PAMIR SOLUTIONS UG · BONN",
       title: "Glänzende Fenster und Glasflächen",
       description: "Klare Sicht und streifenfreie Fenster für Ihr Unternehmen und Ihr Zuhause."
-    },
+    },    },
     {
+      label: "PAMIR SOLUTIONS UG · BONN",
       title: "Zuverlässige Gebäudereinigung",
       description: "Gründliche Reinigung und Pflege Ihrer Gebäude in Bonn und Umgebung."
     }
   ];
 
   let currentSlide = 0;
-  let timer = null;
-  let items = [];
+  let sliderTimer = null;
+  let slideItems = defaultSlides;
 
   function showSlide(index) {
-
+    const slides = $$(".hero-slide");
+    const dots = $$(".slider-dots button");
     if (!slides.length) return;
 
     currentSlide = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle("active", i === currentSlide));
+    dots.forEach((dot, i) => dot.classList.toggle("active", i === currentSlide));
 
-    slides.forEach((slide, i) => {
-      slide.classList.toggle("active", i === currentSlide);
-    });
-
-    dots.forEach((dot, i) => {
-      dot.classList.toggle("active", i === currentSlide);
-    });
-
-    const item = items[currentSlide] || defaultSlides[currentSlide];
-
-    label.textContent = item.label || "PAMIR SOLUTIONS UG · BONN";
-    title.textContent = item.title || "";
-    description.textContent = item.description || "";
-
+    const item = slideItems[currentSlide] || defaultSlides[currentSlide] || {};
+    setText("#slide-label", item.label || "PAMIR SOLUTIONS UG · BONN");
+    setText("#slide-title", item.title || "");
+    setText("#slide-description", item.description || "");
   }
 
   function startSlider() {
-
-    if (timer) {
-      clearInterval(timer);
+    if (sliderTimer) window.clearInterval(sliderTimer);
+    if ($$(".hero-slide").length > 1) {
+      sliderTimer = window.setInterval(() => showSlide(currentSlide + 1), 5000);
     }
-
-    if (slides.length > 1) {
-      timer = setInterval(() => {
-        showSlide(currentSlide + 1);
-      }, 5000);
-    }
-
   }
 
-  async function loadCMSImages() {
-
-    try {
-
-      const response = await fetch(
-        "./content/site.json?v=" + Date.now(),
-        { cache: "no-store" }
-      );
-
-      if (!response.ok) {
-        throw new Error("CMS file could not be loaded");
-      }
-
-      const data = await response.json();
-
-      const uploaded = Array.isArray(data.heroSlides)
-        ? data.heroSlides.filter(item =>
-            item &&
-            typeof item.image === "string" &&
-            item.image.trim() !== ""
-          )
-        : [];
-
-      items = slides.map((slide, index) => {
-
-        const cmsItem = uploaded[index];
-
-        if (cmsItem) {
-
-          const imageURL = new URL(
-            cmsItem.image.trim(),
-            window.location.origin
-          ).href;
-
-          slide.style.backgroundImage =
-            'url("' + imageURL + '")';
-
-          return cmsItem;
-        }
-
-        return defaultSlides[index];
-
-      });
-
-    } catch (error) {
-
-      console.error("CMS loading error:", error);
-
-      items = defaultSlides;
-
+  function applyBrand(data) {
+    const brand = data.brand || {};
+    if (brand.name) {
+      $$(".logo-text strong, .footer-logo strong").forEach(el => el.textContent = brand.name);
+      document.title = brand.name + " | Reinigung in Bonn";
     }
+    if (brand.tagline) $$(".logo-text span").forEach(el => el.textContent = brand.tagline);
+    if (brand.logo) {
+      const logoURL = resolveAsset(brand.logo);
+      if (logoURL) $$("header .logo img, .footer-logo img").forEach(img => img.src = logoURL);
+    }
+  }
 
+  function applyHero(data) {
+    const slides = $$(".hero-slide");
+    const cmsSlides = Array.isArray(data.heroSlides) ? data.heroSlides : [];
+    slideItems = slides.map((slide, index) => {
+      const item = cmsSlides[index] || defaultSlides[index] || {};
+      if (item.image) {
+        const imageURL = resolveAsset(item.image);
+        if (imageURL) slide.style.backgroundImage = `url("${imageURL}")`;
+      }
+      return item;
+    });
+
+    $$(".slider-dots button").forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        showSlide(index);
+        startSlider();
+      });
+    });
+
+    const hero = $(".hero");
+    if (hero) {
+      hero.addEventListener("mouseenter", () => {
+        if (sliderTimer) window.clearInterval(sliderTimer);
+      });
+      hero.addEventListener("mouseleave", startSlider);
+    }
     showSlide(0);
     startSlider();
-
   }
 
-  dots.forEach((dot, index) => {
-
-    dot.addEventListener("click", () => {
-      showSlide(index);
-      startSlider();
-    });
-
-  });
-
-  const hero = document.querySelector(".hero");
-
-  if (hero) {
-
-    hero.addEventListener("mouseenter", () => {
-      if (timer) clearInterval(timer);
-    });
-
-    hero.addEventListener("mouseleave", startSlider);
-
+  function applyAbout(data) {
+    const about = data.about || {};
+    setText("#about-eyebrow", about.eyebrow);
+    setText("#about-title", about.title);
+    setText("#about-paragraph1", about.paragraph1);
+    setText("#about-paragraph2", about.paragraph2);
   }
 
-  loadCMSImages();
+  function applyServices(data) {
+    const section = data.servicesSection || {};
+    setText("#services-eyebrow", section.eyebrow);
+    setText("#services-title", section.title);
+    setText("#services-description", section.description);
 
+    const grid = $("#services-grid");
+    if (!grid || !Array.isArray(data.services)) return;
+    grid.replaceChildren();
+
+    data.services.forEach(item => {
+      if (!item || typeof item !== "object") return;
+      const card = document.createElement("article");
+      card.className = "service-card";
+      if (!item.image) card.classList.add("no-image");
+
+      if (typeof item.image === "string" && item.image.trim()) {
+        const image = document.createElement("img");
+        image.src = resolveAsset(item.image);
+        image.alt = typeof item.title === "string" ? item.title : "Pamir Solutions Reinigungsservice";
+        image.loading = "lazy";
+        image.onerror = () => image.remove();
+        card.appendChild(image);
+      }
+
+      const content = document.createElement("div");
+      content.className = "service-card-content";
+      if (typeof item.icon === "string" && item.icon.trim()) {
+        const icon = document.createElement("div");
+        icon.className = "service-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = item.icon;
+        content.appendChild(icon);
+      }
+      const heading = document.createElement("h3");
+      heading.textContent = typeof item.title === "string" ? item.title : "";
+      content.appendChild(heading);
+      const paragraph = document.createElement("p");
+      paragraph.textContent = typeof item.description === "string" ? item.description : "";
+      content.appendChild(paragraph);
+      card.appendChild(content);
+      grid.appendChild(card);
+    });
+  }
+
+  function applyFeatures(data) {
+    const grid = $("#features-grid");
+    if (!grid || !Array.isArray(data.features)) return;
+    grid.replaceChildren();
+    data.features.forEach(item => {
+      if (!item || typeof item !== "object") return;
+      const card = document.createElement("article");
+      card.className = "feature";
+      const icon = document.createElement("div");
+      icon.className = "feature-icon";
+      icon.textContent = typeof item.icon === "string" ? item.icon : "";
+      const heading = document.createElement("h3");
+      heading.textContent = typeof item.title === "string" ? item.title : "";
+      const paragraph = document.createElement("p");
+      paragraph.textContent = typeof item.description === "string" ? item.description : "";
+      card.append(icon, heading, paragraph);
+      grid.appendChild(card);
+    });
+  }
+
+  function applyContact(data) {
+    const contact = data.contact || {};
+    setText("#contact-eyebrow", contact.eyebrow);
+    setText("#contact-title", contact.title);
+    setText("#contact-description", contact.description);
+    setText("#contact-company", contact.company);
+    if (contact.location) {
+      setText("#contact-location", "📍 Standort: " + contact.location);
+      setText("#footer-location", contact.location);
+    }
+    if (contact.phone) {
+      setHrefAndText("#contact-phone", contact.phone, "tel:");
+      setHrefAndText("#footer-phone", contact.phone, "tel:");
+    }
+    if (contact.email) {
+      setHrefAndText("#contact-email", contact.email, "mailto:");
+      setHrefAndText("#footer-email", contact.email, "mailto:");
+      const form = $(".contact-form");
+      if (form) form.action = "mailto:" + contact.email.trim();
+    }
+  }
+
+  function applyFooter(data) {
+    const footer = data.footer || {};
+    setText("#footer-description", footer.description);
+    setText("#footer-copyright", footer.copyright);
+  }
+
+  async function loadSiteContent() {
+    try {
+      const response = await fetch("./content/site.json?v=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) throw new Error("Die Datei content/site.json konnte nicht geladen werden.");
+      const data = await response.json();
+      applyBrand(data);
+      applyHero(data);
+      applyAbout(data);
+      applyServices(data);
+      applyFeatures(data);
+      applyContact(data);
+      applyFooter(data);
+    } catch (error) {
+      console.error("Fehler beim Laden der Website-Inhalte:", error);
+      applyHero({});
+    }
+  }
+
+  loadSiteContent();
 })();
 </script>
 
