@@ -75,20 +75,20 @@
     {
       "icon": "🏗️",
       "title": "Baureinigung",
-      "description": "Reinigung nach Bau- und Renovierungsarbeiten.",
-      "image": ""
+      "description": "Reinigung nach Bau- und Renovierungsarbeiten.Nach Bau- und Renovierungsarbeiten sorgen wir für saubere und bezugsfertige Räumlichkeiten. Unser Team entfernt Bauschmutz, Staub und Rückstände sorgfältig und professionell.",
+      "image": "/uploads/construction-cleaner-vacuuming-dusty-floor.png"
     },
     {
       "icon": "🏨",
       "title": "Hotelreinigung",
-      "description": "Professionelle Reinigung für Hotels und Gästeunterkünfte.",
-      "image": ""
+      "description": "Wir bieten zuverlässige und professionelle Reinigungsleistungen für Hotels, Pensionen und Gästeunterkünfte. Unsere Mitarbeiter sorgen für gepflegte Zimmer und saubere Gemeinschaftsbereiche.",
+      "image": "/uploads/hotelreinigung.png"
     },
     {
       "icon": "🏠",
       "title": "Private Haushalte",
-      "description": "Zuverlässige Reinigung für ein sauberes und angenehmes Zuhause.",
-      "image": ""
+      "description": "Zuverlässige Reinigung für ein sauberes und angenehmes Zuhause. Wir unterstützen Sie bei der Reinigung Ihres Zuhauses. Unsere erfahrenen Mitarbeiter reinigen Wohnräume, Küchen, Badezimmer und weitere Bereiche sorgfältig und zuverlässig.",
+      "image": "/uploads/hotel-and-home-cleaning-in-action.png"
     }
   ],
   "features": [
@@ -111,7 +111,7 @@
   "contact": {
     "eyebrow": "Wir sind für Sie da",
     "title": "Kontaktieren Sie uns",
-    "description": "Kontaktieren Sie uns – Wir sind gerne für Sie da!\n\nSie suchen einen zuverlässigen und professionellen Reinigungspartner? Dann sind Sie bei PAMIR SOLUTIONS UG genau richtig!\n\nUnser erfahrenes und qualifiziertes Team bietet individuelle Reinigungslösungen für Unternehmen, Büros, Praxen, Hotels, Wohnanlagen und Privathaushalte.\n\nWarum PAMIR SOLUTIONS UG?\n\nLangjährige Erfahrung in der Reinigungsbranche\n\nProfessionelle und zuverlässige Mitarbeiter\n\nSorgfältige und gründliche Arbeitsweise\n\nIndividuelle Reinigungslösungen\n\nFaire und transparente Angebote\n\nQualität, Vertrauen und Kundenzufriedenheit\n\nFordern Sie jetzt Ihr kostenloses und unverbindliches Angebot an!\n\nWir beraten Sie gerne persönlich und finden gemeinsam die passende Reinigungslösung für Ihre Anforderungen.\n\nWir freuen uns auf Ihre Anfrage!",
+    "description": "Kontaktieren Sie uns – Wir sind gerne für Sie da!\n\nSie suchen einen zuverlässigen und professionellen Reinigungspartner? Dann sind Sie bei PAMIR SOLUTIONS UG genau richtig!\n\nUnser erfahrenes und qualifiziertes Team bietet individuelle Reinigungslösungen für Unternehmen, Büros, Praxen, Hotels, Wohnanlagen und Privathaushalte.\n\nWarum PAMIR SOLUTIONS UG?\nLangjährige Erfahrung in der Reinigungsbranche\n\nProfessionelle und zuverlässige Mitarbeiter\nSorgfältige und gründliche Arbeitsweise\n\nIndividuelle Reinigungslösungen\nFaire und transparente Angebote\n\nQualität, Vertrauen und Kundenzufriedenheit\nFordern Sie jetzt Ihr kostenloses und unverbindliches Angebot an!\n\nWir beraten Sie gerne persönlich und finden gemeinsam die passende Reinigungslösung für Ihre Anforderungen.\n\nWir freuen uns auf Ihre Anfrage!",
     "company": "Pamir Solutions UG",
     "location": "Bonn, Deutschland",
     "phone": "+49 1578 3252222",
